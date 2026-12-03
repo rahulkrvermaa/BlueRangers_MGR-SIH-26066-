@@ -57,6 +57,20 @@ app.include_router(health.router, tags=["health"])
 app.include_router(metadata.router, tags=["metadata"])
 app.include_router(prediction.router, tags=["prediction"])
 
+@app.get("/", tags=["health"])
+def root():
+    return {
+        "service": settings.PROJECT_NAME,
+        "version": settings.VERSION,
+        "status": "ok",
+        "endpoints": {
+            "health": "/health",
+            "metadata": "/metadata",
+            "predict": "/predict",
+            "docs": "/docs",
+        },
+    }
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
