@@ -88,8 +88,8 @@ npm run dev
 ```
 
 ## ☁️ Deployment Guidelines
-- **Backend (Render / AWS):** The project features a native `Dockerfile` tailored for container platforms. We recommend assigning at least **1GB RAM** to gracefully accommodate the spatial xarray grid and neural network variables in memory simultaneously. Ensure the `PORT` environment variable is mapped.
-- **Frontend (Vercel):** Connect the GitHub repository directly to Vercel. In Vercel's environment variables, specify `VITE_API_BASE_URL` and point it to the deployed backend URL.
+- **Backend (Render):** The repository includes [`render.yaml`](./render.yaml) to deploy only the Dockerized FastAPI backend (`oceanembed-api`, using CPU-only PyTorch to fit within Render's free tier). In the Render Dashboard, choose **New → Blueprint** and connect this repository (or create a **New → Web Service** using Docker with `./Dockerfile`, build context `.`, and health check `/health`).
+- **Frontend (Vercel):** Connect the GitHub repository directly to Vercel. In Vercel's environment variables, set `VITE_API_BASE_URL` to your deployed Render backend URL (e.g., `https://oceanembed-api.onrender.com`).
 
 ## 📄 License
 Project source code is provided under an open-source framework. Scientific third-party datasets (OSTIA, SSS, SSH, OSCAR, CCMP, GLORYS) remain subject to their respective institutional terms of use and sharing policies.

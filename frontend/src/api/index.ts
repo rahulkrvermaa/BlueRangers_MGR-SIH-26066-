@@ -3,7 +3,8 @@ import type { PredictionResponse, MetadataResponse, HealthResponse } from '../ty
 
 export const DEFAULT_BACKEND_URL = 'https://bluerangers-mgr-sih-26066.onrender.com';
 
-export const API_BASE = (import.meta.env.VITE_API_BASE_URL || DEFAULT_BACKEND_URL).replace(/\/+$/, '');
+const rawBaseUrl = (import.meta.env.VITE_API_BASE_URL || DEFAULT_BACKEND_URL).trim().replace(/\/+$/, '');
+export const API_BASE = /^https?:\/\//i.test(rawBaseUrl) ? rawBaseUrl : `https://${rawBaseUrl}`;
 
 const apiClient = axios.create({
   baseURL: API_BASE,

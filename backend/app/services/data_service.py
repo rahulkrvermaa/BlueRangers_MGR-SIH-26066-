@@ -13,9 +13,11 @@ class DataService:
         self.target_lon = self.surface_ds.longitude.values
         self.features = features
         
-        # Precompute the surface values as a numpy array for fast slicing
-        self.surface_features = self.surface_ds[self.features].to_array(dim="feature").transpose("time", "feature", "latitude", "longitude")
-        self.surface_values = self.surface_features.values.astype(np.float32)
+        # Precompute the surface values as a numpy array for fast slicing, then release dataset handle
+        surface_features = self.surface_ds[self.features].to_array(dim="feature").transpose("time", "feature", "latitude", "longitude")
+        self.surface_values = surface_features.values.astype(np.float32)
+        del surface_features
+        self.surface_ds.close()
         
     def get_indices(self, date: str, lat: float, lon: float, patch_size: int) -> Tuple[int, int, int]:
         time_idx = int(np.abs(self.available_dates - pd.Timestamp(date)).argmin())

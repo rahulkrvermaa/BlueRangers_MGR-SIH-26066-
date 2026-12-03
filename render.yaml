@@ -1,0 +1,14 @@
+services:
+  # FastAPI + PyTorch + XArray backend service (Frontend is hosted on Vercel)
+  - type: web
+    name: oceanembed-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOW_ORIGINS
+        value: "*"
+      - key: PYTHONUNBUFFERED
+        value: "1"
